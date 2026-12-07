@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <meta charset="UTF-8">
+    <!-- makes the page fit the screen width on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YanBing He - Portfolio</title>
+
+    <!-- external styles -->
+    <link href="styles/external.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+    <!-- .homePage adds the background image behind the header and hero -->
+    <div id="container" class="homePage">
+
+      <!-- <header> is the top area of the page -->
+      <header id="header">
+
+        <!-- aria-label names the link for screen readers -->
+        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+
+        <!-- <nav> holds the main site links. aria-current marks the current page -->
+        <nav aria-label="Main">
+
+          <!-- links for tablet and desktop -->
+          <ul id="nav">
+            <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
+            <li><a href="about.html" class="navLink">About</a></li>
+            <li><a href="work.html" class="navLink">Work</a></li>
+            <li><a href="contact.html" class="navLink">Contact</a></li>
+          </ul>
+
+          <!-- same links for phones. <details> opens and closes when you click <summary> -->
+          <details id="menu">
+            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
+            <ul id="menuLinks">
+              <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
+              <li><a href="about.html" class="navLink">About</a></li>
+              <li><a href="work.html" class="navLink">Work</a></li>
+              <li><a href="contact.html" class="navLink">Contact</a></li>
+            </ul>
+          </details>
+
+        </nav>
+
+      </header>
+
+      <!-- <main> is the main content of the page -->
+      <main id="hero">
+        <div id="heroContent">
+
+          <!-- each <span> is one line of the title on phones -->
+          <h1 id="title"><span class="titleLine">Port</span><span class="titleLine">folio</span></h1>
+
+          <div id="heroBottom">
+            <p id="signature">YanBing He</p>
+            <p id="tagline">Graphic design student<br>based in Toronto, Canada</p>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+
+  </body>
+</html>

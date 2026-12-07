@@ -1,0 +1,786 @@
+/* fonts - loads a font file saved in our fonts folder */
+@font-face{
+  font-family: "La Belle Aurore";
+  src: url("../fonts/la-belle-aurore.woff2");
+  font-display: swap; /* shows a backup font until this one loads */
+}
+
+/* tag or element selectors - identical to indesign paragraph styles */
+body{
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 16px;
+
+  margin: 0; /* removes the browser's default space around the page */
+}
+
+a{
+  color: #000000;
+  text-decoration: none; /* removes the underline */
+}
+
+/* :hover is when the mouse is over a link, :focus is when the keyboard is on it */
+a:hover,
+a:focus{
+  color: #666666;
+  text-decoration: underline;
+}
+
+h2{
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+ul{
+  margin: 0;
+  padding-left: 0;
+
+  list-style-type: none;
+}
+
+summary{
+  font-size: 32px;
+  line-height: 59px; /* same height as the logo so they line up */
+  text-align: center;
+  width: 32px; /* fixed width so the icon doesn't move when it changes */
+  cursor: pointer;
+
+  list-style-type: none; /* hides the triangle */
+}
+
+/* hides the triangle in Safari */
+summary::-webkit-details-marker{
+  display: none;
+}
+
+/* class selectors - identical to character styles in indesign */
+.navLink{
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* home page background */
+.homePage{
+  background-image: url("../images/home/portfolio_background.webp");
+  background-repeat: no-repeat;
+  background-size: 180% auto; /* 180% of the screen width */
+  background-position: 32% center; /* the hands are left of centre in the file, so we shift it */
+}
+
+.titleLine{
+  display: block; /* each line on its own row */
+}
+
+/* work page classes */
+.greyBg{
+  background-color: #fafafa;
+}
+
+/* gradient label, used for the jump links and the section headings */
+.tag{
+  display: inline-block; /* only as wide as the text, but can have padding */
+
+  /* smaller on phones so all three tags fit on one line */
+  padding-top: 6px;
+  padding-right: 10px;
+  padding-bottom: 6px;
+  padding-left: 10px;
+
+  background-image: linear-gradient(to right, #ffffff, #d9d9d9); /* white on the left fading to grey */
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* each project group, lined up with the header */
+.workSection{
+  max-width: 1344px;
+  margin-right: auto;
+  margin-left: auto;
+
+  padding-top: 48px;
+  padding-right: 20px;
+  padding-bottom: 48px;
+  padding-left: 20px;
+}
+
+/* phone: one column for everything */
+.logoGrid{
+  display: grid;
+  row-gap: 48px;
+}
+
+.spreadGrid,
+.posterGrid{
+  display: grid;
+  gap: 16px; /* space between rows and columns */
+}
+
+.workItem{
+  margin: 0;
+}
+
+/* same size box for every logo. contain fits the logo inside without stretching */
+.logoImage{
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  object-position: left center; /* line the logo up with the text's left edge */
+
+  margin-bottom: 24px;
+}
+
+.workImage{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.workInfo{
+  margin-top: 32px;
+}
+
+.workName{
+  margin-top: 0;
+  margin-bottom: 12px;
+
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.workText{
+  margin: 0;
+
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* id selectors - you can only have one */
+#container{
+  min-height: 100vh; /* vh = % of screen height, so 100vh is the full screen */
+
+  display: flex;
+  flex-direction: column;
+}
+
+#header{
+  position: relative; /* the phone menu panel is placed relative to the header */
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding-top: 20px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+}
+
+/* contain fits the whole logo inside the box */
+#logo{
+  width: 42px;
+  height: 59px;
+
+  background-image: url("../images/common/logo.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+#nav{
+  display: none; /* hidden on phones */
+}
+
+/* ☰ when closed, ✕ when [open] */
+.closeIcon{
+  display: none;
+}
+
+#menu[open] .openIcon{
+  display: none;
+}
+
+#menu[open] .closeIcon{
+  display: inline;
+}
+
+/* absolute covers the page instead of pushing it down. full width, right under the header */
+#menuLinks{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10; /* sits on top of the page */
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* left-aligned, lines up with the logo */
+
+  padding-top: 8px;
+  padding-right: 20px;
+  padding-bottom: 8px;
+  padding-left: 20px;
+
+  background-color: #ffffff;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #d9d9d9;
+}
+
+#menuLinks li{
+  padding-top: 12px;
+  padding-bottom: 12px; /* bigger tap area for fingers */
+}
+
+/* ---------- home page ---------- */
+
+#hero{
+  /* use flex property shorthand: grow | shrink | basis */
+  flex: 1 1 auto; /* fills the rest of the screen */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding-bottom: 20px;
+}
+
+#heroContent{
+  display: flex;
+  flex-direction: column;
+}
+
+#title{
+  margin: 0;
+
+  font-size: 26vw; /* vw = % of screen width, so text grows with the screen */
+  font-weight: bold;
+  line-height: 0.85;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#heroBottom{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* push to the right */
+}
+
+#signature{
+  margin: 0;
+
+  font-family: "La Belle Aurore", cursive;
+  font-size: 7vw;
+
+  transform: rotate(-8deg); /* tilts the signature upward */
+}
+
+#tagline{
+  margin: 0;
+  margin-top: 20vw;
+
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- about page ---------- */
+
+/* grid places items into named areas. phone: title next to photo, then text, then caption */
+#about{
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* fr = share of the space. photo gets 2 shares, title 1 */
+  grid-template-areas:
+    "title photo"
+    "text text"
+    "caption caption";
+  column-gap: 16px;
+
+  margin-top: 0;
+  margin-right: 20px;
+  margin-bottom: 40px;
+  margin-left: 20px;
+}
+
+#aboutTitle{
+  grid-area: title;
+  align-self: end; /* sits at the bottom, next to the photo */
+
+  margin: 0;
+
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+#aboutPhoto{
+  grid-area: photo;
+
+  margin: 0;
+}
+
+#aboutPhoto img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* negative margin pulls the signature up on top of the photo */
+#photoSignature{
+  margin: 0;
+  margin-top: -1.4em;
+  padding-right: 8px;
+
+  font-family: "La Belle Aurore", cursive;
+  font-size: 7vw;
+  color: #ffffff;
+  text-align: right;
+
+  transform: rotate(-8deg);
+}
+
+#aboutText{
+  grid-area: text;
+
+  margin-top: 40px;
+
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#aboutText p{
+  margin: 0;
+}
+
+#aboutCaption{
+  grid-area: caption;
+
+  margin: 0;
+  margin-top: 24px;
+
+  font-family: "La Belle Aurore", cursive;
+  font-size: 18px;
+  text-align: right;
+}
+
+/* ---------- work page ---------- */
+
+#workIntro{
+  padding-top: 24px;
+  padding-right: 20px;
+  padding-bottom: 40px;
+  padding-left: 20px;
+}
+
+#workTitle{
+  margin-top: 0;
+  margin-bottom: 16px;
+
+  font-family: "La Belle Aurore", cursive;
+  font-size: 13vw;
+  font-weight: normal;
+  line-height: 1.6; /* extra room so the tails of "y" and "j" don't hit the tags */
+}
+
+/* flex-wrap lets the tags move to a new line if they don't fit */
+#workTags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- contact page ---------- */
+
+/* phone: text first, artwork below it */
+#contact{
+  flex: 1 1 auto; /* fills the rest of the screen */
+
+  display: grid;
+  grid-template-rows: auto 1fr; /* text takes what it needs, the art fills the rest */
+  grid-template-areas:
+    "info"
+    "art";
+}
+
+/* cover fills the whole box with the image, cropping what doesn't fit */
+#contactArt{
+  grid-area: art;
+  min-height: 100vw; /* a square on phones */
+
+  background-image: url("../images/contact/background.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right top;
+}
+
+#contactInfo{
+  grid-area: info;
+
+  padding-top: 24px;
+  padding-right: 20px;
+  padding-bottom: 40px;
+  padding-left: 20px;
+}
+
+#contactTitle{
+  margin-top: 0;
+  margin-bottom: 20px;
+
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+#contactIntro{
+  margin-top: 0;
+  margin-bottom: 56px;
+
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+#contactHeading{
+  margin-bottom: 12px;
+
+  font-size: 26px;
+}
+
+/* address is italic by default, so we set it back to normal */
+#contactDetails,
+#contactLocation{
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+#contactDetails p{
+  margin: 0;
+}
+
+#contactLocation{
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+/* media queries - styles that only apply when the screen matches */
+
+/* tablet - 600px and wider */
+@media (min-width: 600px){
+
+  #header{
+    align-items: center;
+
+    padding-top: 32px;
+    padding-right: 32px;
+    padding-bottom: 32px;
+    padding-left: 32px;
+  }
+
+  #nav{
+    display: flex; /* show the links in a row */
+  }
+
+  #menu{
+    display: none; /* hide the phone menu */
+  }
+
+  .navLink{
+    font-size: 14px;
+    margin-left: 5vw;
+  }
+
+  #tagline{
+    font-size: 13px;
+  }
+
+  /* about page: text on the left, photo on the right, text lines up with the photo's bottom */
+  #about{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto; /* the first row takes the leftover space, pushing the text down */
+    grid-template-areas:
+      "title photo"
+      "text photo"
+      ". caption"; /* . is an empty cell */
+    column-gap: 40px;
+
+    /* auto top and bottom margins center the content up and down */
+    margin-top: auto;
+    margin-right: 32px;
+    margin-bottom: auto;
+    margin-left: 32px;
+    padding-bottom: 48px;
+  }
+
+  #aboutTitle{
+    margin-bottom: 40px;
+    font-size: 34px;
+  }
+
+  #photoSignature{
+    font-size: 4.5vw;
+  }
+
+  #aboutText{
+    margin-top: 0;
+  }
+
+  #aboutCaption{
+    margin-top: 16px;
+  }
+
+  /* work page: images side by side, project name next to its description */
+  #workIntro{
+    padding-top: 40px;
+    padding-right: 32px;
+    padding-bottom: 48px;
+    padding-left: 32px;
+  }
+
+  #workTitle{
+    margin-bottom: 24px;
+    font-size: 9vw;
+  }
+
+  #workTags{
+    gap: 24px;
+  }
+
+  .tag{
+    padding-top: 8px;
+    padding-right: 16px;
+    padding-bottom: 8px;
+    padding-left: 16px;
+
+    font-size: 15px;
+  }
+
+  .workSection{
+    padding-top: 64px;
+    padding-right: 32px;
+    padding-bottom: 64px;
+    padding-left: 32px;
+  }
+
+  /* repeat(3, 1fr) is the same as 1fr 1fr 1fr */
+  .logoGrid{
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 32px;
+  }
+
+  .spreadGrid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .posterGrid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .workInfo{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 40px;
+  }
+
+  /* contact page: still stacked like phones, just bigger text and more space */
+  #contactArt{
+    min-height: 60vw;
+  }
+
+  #contactInfo{
+    padding-top: 48px;
+    padding-right: 32px;
+    padding-bottom: 56px;
+    padding-left: 32px;
+  }
+
+  #contactTitle{
+    font-size: 30px;
+  }
+
+  #contactIntro{
+    margin-bottom: 72px;
+    font-size: 16px;
+  }
+
+  #contactHeading{
+    font-size: 28px;
+  }
+
+}
+
+/* desktop - 1024px and wider, landscape only (portrait tablets keep the tablet layout) */
+@media (min-width: 1024px) and (orientation: landscape){
+
+  .homePage{
+    background-size: auto 110%; /* size by screen height instead of width */
+    /* calc() does math. centres the hands on the screen */
+    background-position: calc(50vw - 61vh) top;
+  }
+
+  #header{
+    padding-top: 48px;
+    padding-right: 48px;
+    padding-bottom: 48px;
+    padding-left: 48px;
+  }
+
+  .navLink{
+    font-size: 18px;
+  }
+
+  #title{
+    font-size: 15.5vw;
+  }
+
+  .titleLine{
+    display: inline; /* back to one line */
+  }
+
+  /* row-reverse puts the tagline on the left and the signature on the right */
+  #heroBottom{
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  #signature{
+    margin-top: 10px;
+    font-size: 2.6vw;
+  }
+
+  #tagline{
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  /* about page: title at the top, caption centered under the photo */
+  #about{
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 10vw;
+
+    width: 78%;
+    max-width: 1200px;
+    margin-right: auto; /* auto left and right margins center it */
+    margin-left: auto;
+  }
+
+  #aboutTitle{
+    align-self: start;
+    margin-bottom: 56px;
+    font-size: 36px;
+  }
+
+  #photoSignature{
+    font-size: 2.6vw;
+  }
+
+  #aboutText{
+    font-size: 16px;
+  }
+
+  #aboutCaption{
+    text-align: center;
+  }
+
+  /* work page: title on the left, tags on the right, more space */
+  #workIntro{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    padding-top: 80px;
+    padding-right: 48px;
+    padding-bottom: 56px;
+    padding-left: 48px;
+  }
+
+  #workTitle{
+    margin-bottom: 0;
+    font-size: 7vw;
+  }
+
+  #workTags{
+    gap: 40px;
+  }
+
+  .tag{
+    font-size: 16px;
+  }
+
+  .workSection{
+    padding-top: 80px;
+    padding-right: 48px;
+    padding-bottom: 80px;
+    padding-left: 48px;
+  }
+
+  .logoGrid{
+    column-gap: 48px;
+  }
+
+  .logoImage{
+    height: 240px;
+  }
+
+  .spreadGrid,
+  .posterGrid{
+    gap: 32px;
+  }
+
+  .workText{
+    font-size: 16px;
+  }
+
+  /* contact page: artwork on the left half, text on the right half */
+  #contact{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr; /* one row only */
+    grid-template-areas: "art info";
+  }
+
+  /* size the art by height so wide screens don't zoom in too much */
+  #contactArt{
+    min-height: 500px; /* never too short, even on small screens */
+
+    background-size: auto 100%;
+    background-position: left top;
+  }
+
+  /* bigger text and more space */
+  #contactInfo{
+    padding-top: 80px;
+    padding-right: 48px;
+    padding-bottom: 48px;
+    padding-left: 16px;
+  }
+
+  #contactTitle{
+    margin-bottom: 28px;
+    font-size: 32px;
+  }
+
+  #contactIntro{
+    margin-bottom: 100px;
+    font-size: 17px;
+  }
+
+  #contactHeading{
+    font-size: 30px;
+  }
+
+  #contactDetails,
+  #contactLocation{
+    font-size: 16px;
+  }
+
+}

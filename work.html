@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <meta charset="UTF-8">
+    <!-- makes the page fit the screen width on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YanBing He - Work</title>
+
+    <!-- external styles -->
+    <link href="styles/external.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+    <!-- <header> is the top area of the page -->
+    <header id="header" class="greyBg">
+
+      <!-- aria-label names the link for screen readers -->
+      <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+
+      <!-- <nav> holds the main site links. aria-current marks the current page -->
+      <nav aria-label="Main">
+
+        <!-- links for tablet and desktop -->
+        <ul id="nav">
+          <li><a href="index.html" class="navLink">Home</a></li>
+          <li><a href="about.html" class="navLink">About</a></li>
+          <li><a href="work.html" class="navLink" aria-current="page">Work</a></li>
+          <li><a href="contact.html" class="navLink">Contact</a></li>
+        </ul>
+
+        <!-- same links for phones. <details> opens and closes when you click <summary> -->
+        <details id="menu">
+          <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
+          <ul id="menuLinks">
+            <li><a href="index.html" class="navLink">Home</a></li>
+            <li><a href="about.html" class="navLink">About</a></li>
+            <li><a href="work.html" class="navLink" aria-current="page">Work</a></li>
+            <li><a href="contact.html" class="navLink">Contact</a></li>
+          </ul>
+        </details>
+
+      </nav>
+
+    </header>
+
+    <!-- <main> is the main content of the page -->
+    <main>
+
+      <!-- <section> is one part of the page with its own heading -->
+      <section id="workIntro" class="greyBg">
+
+        <h1 id="workTitle">My Projects</h1>
+
+        <!-- href="#logoDesign" jumps to the element with id="logoDesign" -->
+        <nav id="workTags" aria-label="Projects">
+          <a href="#logoDesign" class="tag">Logo Design</a>
+          <a href="#editorialDesign" class="tag">Editorial Design</a>
+          <a href="#posterDesign" class="tag">Poster Design</a>
+        </nav>
+
+      </section>
+
+      <section id="logoDesign" class="workSection">
+
+        <h2 class="tag">Logo Design</h2>
+
+        <div class="logoGrid">
+
+          <!-- <figure> is an image with its caption, <figcaption> -->
+          <figure class="workItem">
+            <img src="images/work/logo_design1.png" alt="KidLoop logo: a winking smiley face inside a pink and blue circle, with the words Little Clothes. New Stories" width="463" height="480" class="logoImage">
+            <figcaption>
+              <h3 class="workName">Brand Logo for &ldquo;KidLoop&rdquo;</h3>
+              <p class="workText">A playful logo designed for a second-hand children's clothing store. I combined a smiling face with circular shapes to represent childhood happiness and the idea of reuse.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="workItem">
+            <img src="images/work/logo_design2.png" alt="KidLoop logo: two star-shaped children jumping inside a blue and pink loop" width="541" height="480" class="logoImage">
+            <figcaption>
+              <h3 class="workName">Brand Logo for &ldquo;KidLoop&rdquo;</h3>
+              <p class="workText">Another logo exploration for KidLoop, using playful shapes, bright colours, and two children to express the energy and fun of childhood.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="workItem">
+            <img src="images/work/logo_design3.png" alt="Six logo ideas for Indoor Kid Playground, each made of red, teal and yellow rounded shapes" width="694" height="480" class="logoImage">
+            <figcaption>
+              <h3 class="workName">Logo for Kid Playground</h3>
+              <p class="workText">A series of logo explorations for an indoor children's playground. I experimented with geometric shapes and bright colours to create a fun and welcoming feeling.</p>
+            </figcaption>
+          </figure>
+
+        </div>
+
+      </section>
+
+      <section id="editorialDesign" class="workSection">
+
+        <h2 class="tag">Editorial Design</h2>
+
+        <!-- loading="lazy" waits to load an image until you scroll near it -->
+        <div class="spreadGrid">
+          <img src="images/work/editorial_design1.jpg" alt="Opening spread: I'M A HATER in big yellow letters beside a portrait of the writer" width="1224" height="792" loading="lazy" class="workImage">
+          <img src="images/work/editorial_design2.jpg" alt="Spread with the word CRITIC repeated and fading on a yellow curved page" width="1224" height="792" loading="lazy" class="workImage">
+          <img src="images/work/editorial_design3.jpg" alt="Spread with The Collapse of Design Critique repeated and fading on black" width="1224" height="792" loading="lazy" class="workImage">
+          <img src="images/work/editorial_design4.jpg" alt="Spread with the word COLLAPSE falling apart across a yellow page" width="1224" height="792" loading="lazy" class="workImage">
+        </div>
+
+        <div class="workInfo">
+          <h3 class="workName">&ldquo;I'm a Hater&rdquo;<br>Editorial Layout Design</h3>
+          <p class="workText">For this editorial project, I wanted the layout to match the critical tone of the article. I experimented with bold typography, black-and-yellow contrast, and different ways of arranging text. I also wanted to make each spread visually interesting without making the article difficult to read.</p>
+        </div>
+
+      </section>
+
+      <section id="posterDesign" class="workSection">
+
+        <h2 class="tag">Poster Design</h2>
+
+        <div class="posterGrid">
+          <img src="images/work/poster_design1.jpg" alt="Air show poster: a cat pilot flies through the sky with NYOOOOM written in clouds" width="1000" height="1333" loading="lazy" class="workImage">
+          <img src="images/work/poster_design2.jpg" alt="Air show poster: two cat pilots draw a heart-shaped loop in the sky" width="1000" height="1333" loading="lazy" class="workImage">
+          <img src="images/work/poster_design3.jpg" alt="Air show poster: a cat pilot zooms past with WHOOSH written in clouds" width="1000" height="1333" loading="lazy" class="workImage">
+        </div>
+
+        <div class="workInfo">
+          <h3 class="workName">&ldquo;Canadian International Air Show&rdquo;<br>Poster Series</h3>
+          <p class="workText">For this poster series, I wanted to present the Canadian International Air Show from a different perspective by imagining my cat as a pilot. I combined my own sky photographs, playful illustrations, and experimental typography to express the sound, speed, and excitement of flight. My goal was to make the air show look fun and exciting while catching the audience's attention.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <meta charset="UTF-8">
+    <!-- makes the page fit the screen width on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YanBing He - About</title>
+
+    <!-- external styles -->
+    <link href="styles/external.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+    <div id="container">
+
+      <!-- <header> is the top area of the page -->
+      <header id="header">
+
+        <!-- aria-label names the link for screen readers -->
+        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+
+        <!-- <nav> holds the main site links. aria-current marks the current page -->
+        <nav aria-label="Main">
+
+          <!-- links for tablet and desktop -->
+          <ul id="nav">
+            <li><a href="index.html" class="navLink">Home</a></li>
+            <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
+            <li><a href="work.html" class="navLink">Work</a></li>
+            <li><a href="contact.html" class="navLink">Contact</a></li>
+          </ul>
+
+          <!-- same links for phones. <details> opens and closes when you click <summary> -->
+          <details id="menu">
+            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
+            <ul id="menuLinks">
+              <li><a href="index.html" class="navLink">Home</a></li>
+              <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
+              <li><a href="work.html" class="navLink">Work</a></li>
+              <li><a href="contact.html" class="navLink">Contact</a></li>
+            </ul>
+          </details>
+
+        </nav>
+
+      </header>
+
+      <!-- <main> is the main content of the page -->
+      <main id="about">
+
+        <h1 id="aboutTitle">About Me</h1>
+
+        <!-- <figure> groups the photo with the signature on top of it -->
+        <figure id="aboutPhoto">
+          <!-- width and height let the browser save space for the photo before it loads -->
+          <img src="images/about/about.jpg" alt="YanBing He posing in front of a panda bus under a Hello Chengdu neon sign at night" width="1200" height="1606">
+          <p id="photoSignature" aria-hidden="true">YanBing He</p>
+        </figure>
+
+        <div id="aboutText">
+          <p>Hi! Welcome to my portfolio website!</p>
+          <p>My name is YanBing He. I'm currently a graphic design student at George Brown Polytechnic, based in Toronto, Canada.</p>
+          <p>I enjoy exploring different design styles and experimenting with typography, layouts, and graphic elements.</p>
+          <p>Outside of design, I have a cat named Chuchu, who is almost nine years old. We're both introverts who enjoy our quiet time (yes, cats can be introverts too!).</p>
+          <p>I'm not a very talkative person, so design is another way for me to express myself without having to say too much.</p>
+        </div>
+
+        <p id="aboutCaption">An introvert in a colourful world.</p>
+
+      </main>
+
+    </div>
+
+  </body>
+</html>

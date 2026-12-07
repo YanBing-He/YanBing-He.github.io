@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <meta charset="UTF-8">
+    <!-- makes the page fit the screen width on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YanBing He - Contact</title>
+
+    <!-- external styles -->
+    <link href="styles/external.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+    <div id="container">
+
+      <!-- <header> is the top area of the page -->
+      <header id="header">
+
+        <!-- aria-label names the link for screen readers -->
+        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+
+        <!-- <nav> holds the main site links. aria-current marks the current page -->
+        <nav aria-label="Main">
+
+          <!-- links for tablet and desktop -->
+          <ul id="nav">
+            <li><a href="index.html" class="navLink">Home</a></li>
+            <li><a href="about.html" class="navLink">About</a></li>
+            <li><a href="work.html" class="navLink">Work</a></li>
+            <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
+          </ul>
+
+          <!-- same links for phones. <details> opens and closes when you click <summary> -->
+          <details id="menu">
+            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
+            <ul id="menuLinks">
+              <li><a href="index.html" class="navLink">Home</a></li>
+              <li><a href="about.html" class="navLink">About</a></li>
+              <li><a href="work.html" class="navLink">Work</a></li>
+              <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
+            </ul>
+          </details>
+
+        </nav>
+
+      </header>
+
+      <!-- <main> is the main content of the page -->
+      <main id="contact">
+
+        <!-- decorative artwork, added as a background image in the css -->
+        <div id="contactArt"></div>
+
+        <div id="contactInfo">
+
+          <h1 id="contactTitle">Let's Connect!</h1>
+
+          <p id="contactIntro">Have a question or just want to say hi?<br>Feel free to reach out!</p>
+
+          <h2 id="contactHeading">Contact</h2>
+
+          <!-- <address> is for contact details. mailto: opens the email app -->
+          <address id="contactDetails">
+            <p>Email: <a href="mailto:Camilleohoho@gmail.com">Camilleohoho@gmail.com</a></p>
+            <p>Social Media Links: xxxx x</p>
+            <p>Contact Info: 647-xxx-xxxx</p>
+          </address>
+
+          <p id="contactLocation">Based in Toronto, Canada.</p>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </body>
+</html>
