@@ -25,6 +25,16 @@ body{
     margin: 0; /* removes the browser's default space around the page */
 }
 
+/* while a popover (side menu or enlarged image) is open, the page behind ignores clicks, so clicking outside only closes it */
+body:has(:popover-open){
+    pointer-events: none;
+}
+
+/* the popover itself still takes clicks */
+[popover]{
+    pointer-events: auto;
+}
+
 a{
     color: #000000;
     text-decoration: none; /* removes the underline */
@@ -195,43 +205,53 @@ a.tag:focus{
     padding: 0;
     background-color: transparent;
 
-    cursor: zoom-in; /* magnifying glass with a + */
+    pointer-events: none; /* phones and tablets: tapping an image does nothing. turned on for mice in the hover media query */
 }
 
-/* enlarged image. the popover covers the whole screen in dark grey, so nothing behind it can be tapped */
+/* enlarged image. a popover starts with a border and padding, so we remove them */
 .lightbox{
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
+    margin: auto; /* centres it on the screen */
     border-style: none;
+    padding: 0;
+    background-color: transparent;
 
-    background-color: rgba(0, 0, 0, 0.85);
-
-    /* fades in. allow-discrete keeps it visible until the fade out finishes */
+    /* starts a little smaller and see-through, then grows in */
     opacity: 0;
-    transition: opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+    scale: 0.96;
+    transition: opacity 0.3s ease, scale 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
 
 .lightbox:popover-open{
     opacity: 1;
+    scale: 1;
 }
 
 @starting-style{
     .lightbox:popover-open{
         opacity: 0;
+        scale: 0.96;
     }
 }
 
-/* the close button fills the whole screen, so a tap anywhere closes it */
+/* dark layer behind the enlarged image */
+.lightbox::backdrop{
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+.lightbox:popover-open::backdrop{
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+@starting-style{
+    .lightbox:popover-open::backdrop{
+        background-color: rgba(0, 0, 0, 0);
+    }
+}
+
+/* clicking the enlarged image closes it */
 .lightboxClose{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
+    display: block;
 
     border-style: none;
     padding: 0;
@@ -240,26 +260,13 @@ a.tag:focus{
     cursor: zoom-out; /* magnifying glass with a - */
 }
 
-/* as big as possible while still fitting on the screen. starts a little smaller, then grows in */
+/* as big as possible while still fitting on the screen */
 .lightboxImage{
     display: block;
     width: auto;
     height: auto;
     max-width: 92vw;
     max-height: 92vh;
-
-    scale: 0.96;
-    transition: scale 0.3s ease;
-}
-
-.lightbox:popover-open .lightboxImage{
-    scale: 1;
-}
-
-@starting-style{
-    .lightbox:popover-open .lightboxImage{
-        scale: 0.96;
-    }
 }
 
 .workInfo{
@@ -409,57 +416,17 @@ a.contactItem:focus .contactIcon img,
     rotate: -6deg;
 }
 
-/* side menu. the popover covers the whole screen with a light grey layer, so nothing behind it can be tapped */
+/* side menu panel. a popover starts centered with a border, so we place it on the left edge instead */
 #sideMenu{
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border-style: none;
-
-    background-color: rgba(0, 0, 0, 0.2);
-
-    /* fades in. allow-discrete keeps it visible until the fade out finishes */
-    opacity: 0;
-    transition: opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
-}
-
-/* :popover-open is when the menu is showing */
-#sideMenu:popover-open{
-    opacity: 1;
-}
-
-/* @starting-style is where the fade in starts from */
-@starting-style{
-    #sideMenu:popover-open{
-        opacity: 0;
-    }
-}
-
-/* invisible button covering the whole screen, behind the panel. tapping it closes the menu */
-.overlayClose{
-    position: absolute;
     top: 0;
-    right: 0;
     bottom: 0;
     left: 0;
-
-    border-style: none;
-    padding: 0;
-    background-color: transparent;
-}
-
-/* the white panel on the left. position: relative puts it above the invisible button */
-#sidePanel{
-    position: relative;
+    right: auto;
 
     width: 260px;
     max-width: 85vw; /* a strip of the page always shows, so you can tap outside to close */
-    height: 100%;
-    box-sizing: border-box; /* height includes the padding */
-    overflow-y: auto; /* scrolls if the screen is very short */
+    height: auto; /* stretches from top to bottom */
+    margin: 0;
 
     /* same padding as the header, so the menu lines up with the logo */
     padding-top: 20px;
@@ -467,22 +434,41 @@ a.contactItem:focus .contactIcon img,
     padding-bottom: 20px;
     padding-left: 20px;
 
+    border-style: none;
     border-radius: 0 16px 16px 0; /* top-left, top-right, bottom-right, bottom-left: rounded on the right only */
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.15); /* soft shadow on the right: x y blur color */
     background-color: #ffffff;
 
-    /* hidden off the left edge, slides in when the menu opens */
+    /* hidden off the left edge. allow-discrete keeps it visible until the slide out finishes */
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
 
-#sideMenu:popover-open #sidePanel{
+/* :popover-open is when the menu is showing, it slides in */
+#sideMenu:popover-open{
     transform: translateX(0);
 }
 
+/* @starting-style is where the slide in starts from */
 @starting-style{
-    #sideMenu:popover-open #sidePanel{
+    #sideMenu:popover-open{
         transform: translateX(-100%);
+    }
+}
+
+/* ::backdrop is the layer behind the menu, it fades to a light grey */
+#sideMenu::backdrop{
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+#sideMenu:popover-open::backdrop{
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+@starting-style{
+    #sideMenu:popover-open::backdrop{
+        background-color: rgba(0, 0, 0, 0);
     }
 }
 
@@ -939,7 +925,7 @@ a.navLink[aria-current="page"]{
         margin-left: 5vw;
     }
 
-    #sidePanel{
+    #sideMenu{
         padding-top: 32px;
         padding-right: 32px;
         padding-bottom: 32px;
@@ -1094,7 +1080,7 @@ a.navLink[aria-current="page"]{
         font-size: 18px;
     }
 
-    #sidePanel{
+    #sideMenu{
         width: 280px;
 
         padding-top: 48px;
@@ -1263,11 +1249,17 @@ a.navLink[aria-current="page"]{
 
 }
 
-/* mouse - hover: hover only matches devices with a mouse, so phones and tablets keep the float */
+/* mouse - hover: hover only matches devices with a mouse. used for the home page tilt and opening work images */
 @media (hover: hover){
 
     #zones{
         display: grid;
+    }
+
+    /* work page: clicking an image opens a bigger copy */
+    .zoomButton{
+        pointer-events: auto;
+        cursor: zoom-in; /* magnifying glass with a + */
     }
 
     /* perspective() sets how strong the 3D looks, smaller = stronger. translateZ(-60px) puts the hands further back, so they shift more than the title */
@@ -1318,9 +1310,9 @@ a.navLink[aria-current="page"]{
     }
 
     #sideMenu,
-    #sidePanel,
+    #sideMenu::backdrop,
     .lightbox,
-    .lightboxImage,
+    .lightbox::backdrop,
     #logo,
     .footerLink,
     .footerLink img,
