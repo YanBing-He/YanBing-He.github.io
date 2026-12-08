@@ -1,70 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+    <head>
 
-    <meta charset="UTF-8">
-    <!-- makes the page fit the screen width on phones -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <!-- makes the page fit the screen width on phones -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>YanBing He - Portfolio</title>
+        <title>YanBing He - Portfolio</title>
 
-    <!-- external styles -->
-    <link href="styles/external.css" rel="stylesheet">
+        <!-- page info for search results and link previews -->
+        <meta name="description" content="Portfolio of YanBing He, a graphic design student based in Toronto, Canada.">
+        <meta property="og:title" content="YanBing He - Portfolio">
+        <meta property="og:description" content="Portfolio of YanBing He, a graphic design student based in Toronto, Canada.">
 
-  </head>
-  <body>
+        <!-- favicon is the small icon on the browser tab -->
+        <link href="images/common/logo.png" rel="icon" type="image/png">
 
-    <!-- .homePage adds the background image behind the header and hero -->
-    <div id="container" class="homePage">
+        <!-- external styles -->
+        <link href="styles/external.css" rel="stylesheet">
 
-      <!-- <header> is the top area of the page -->
-      <header id="header">
+    </head>
+    <body>
 
-        <!-- aria-label names the link for screen readers -->
-        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+        <!-- .homePage holds the hands layer behind the header and hero -->
+        <div id="container" class="homePage">
 
-        <!-- <nav> holds the main site links. aria-current marks the current page -->
-        <nav aria-label="Main">
+            <!-- the hands, a decorative background image in the css -->
+            <div id="hands" aria-hidden="true"></div>
 
-          <!-- links for tablet and desktop -->
-          <ul id="nav">
-            <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
-            <li><a href="about.html" class="navLink">About</a></li>
-            <li><a href="work.html" class="navLink">Work</a></li>
-            <li><a href="contact.html" class="navLink">Contact</a></li>
-          </ul>
+            <!-- <header> is the top area of the page -->
+            <header id="header">
 
-          <!-- same links for phones. <details> opens and closes when you click <summary> -->
-          <details id="menu">
-            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
-            <ul id="menuLinks">
-              <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
-              <li><a href="about.html" class="navLink">About</a></li>
-              <li><a href="work.html" class="navLink">Work</a></li>
-              <li><a href="contact.html" class="navLink">Contact</a></li>
-            </ul>
-          </details>
+                <!-- popovertarget opens the element with that id. clicking outside or pressing Esc closes it -->
+                <button id="logo" popovertarget="sideMenu" title="Menu" aria-label="Menu"></button>
 
-        </nav>
+                <!-- popover keeps the menu hidden until the logo is clicked -->
+                <nav id="sideMenu" popover aria-label="Side">
+                    <button id="closeButton" popovertarget="sideMenu" popovertargetaction="hide" aria-label="Close menu"></button>
+                    <ul id="sideLinks">
+                        <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
+                        <li><a href="about.html" class="navLink">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink">Contact</a></li>
+                    </ul>
+                </nav>
 
-      </header>
+                <!-- <nav> holds the main site links. aria-current marks the current page -->
+                <nav aria-label="Main">
 
-      <!-- <main> is the main content of the page -->
-      <main id="hero">
-        <div id="heroContent">
+                    <!-- links for tablet and desktop -->
+                    <ul id="nav">
+                        <li><a href="index.html" class="navLink" aria-current="page">Home</a></li>
+                        <li><a href="about.html" class="navLink">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink">Contact</a></li>
+                    </ul>
 
-          <!-- each <span> is one line of the title on phones -->
-          <h1 id="title"><span class="titleLine">Port</span><span class="titleLine">folio</span></h1>
+                </nav>
 
-          <div id="heroBottom">
-            <p id="signature">YanBing He</p>
-            <p id="tagline">Graphic design student<br>based in Toronto, Canada</p>
-          </div>
+            </header>
+
+            <!-- <main> is the main content of the page -->
+            <main id="hero">
+                <div id="heroContent">
+
+                    <!-- each <span> is one line of the title on phones -->
+                    <h1 id="title"><span class="titleLine">Port</span><span class="titleLine">folio</span></h1>
+
+                    <div id="heroBottom">
+                        <p id="signature">YanBing He</p>
+                        <p id="tagline">Graphic design student<br>based in Toronto, Canada</p>
+                    </div>
+
+                </div>
+            </main>
+
+            <!-- 9 invisible zones in a 3 x 3 grid. the hands tilt toward the zone under the mouse -->
+            <div id="zones" aria-hidden="true">
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+                <div class="zone"></div>
+            </div>
 
         </div>
-      </main>
 
-    </div>
-
-  </body>
+    </body>
 </html>

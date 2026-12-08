@@ -1,78 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+    <head>
 
-    <meta charset="UTF-8">
-    <!-- makes the page fit the screen width on phones -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <!-- makes the page fit the screen width on phones -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>YanBing He - About</title>
+        <title>YanBing He - About</title>
 
-    <!-- external styles -->
-    <link href="styles/external.css" rel="stylesheet">
+        <!-- page info for search results and link previews -->
+        <meta name="description" content="About YanBing He, a graphic design student at George Brown Polytechnic in Toronto.">
+        <meta property="og:title" content="YanBing He - About">
+        <meta property="og:description" content="About YanBing He, a graphic design student at George Brown Polytechnic in Toronto.">
 
-  </head>
-  <body>
+        <!-- favicon is the small icon on the browser tab -->
+        <link href="images/common/logo.png" rel="icon" type="image/png">
 
-    <div id="container">
+        <!-- external styles -->
+        <link href="styles/external.css" rel="stylesheet">
 
-      <!-- <header> is the top area of the page -->
-      <header id="header">
+    </head>
+    <body>
 
-        <!-- aria-label names the link for screen readers -->
-        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+        <div id="container">
 
-        <!-- <nav> holds the main site links. aria-current marks the current page -->
-        <nav aria-label="Main">
+            <!-- <header> is the top area of the page -->
+            <header id="header">
 
-          <!-- links for tablet and desktop -->
-          <ul id="nav">
-            <li><a href="index.html" class="navLink">Home</a></li>
-            <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
-            <li><a href="work.html" class="navLink">Work</a></li>
-            <li><a href="contact.html" class="navLink">Contact</a></li>
-          </ul>
+                <!-- popovertarget opens the element with that id. clicking outside or pressing Esc closes it -->
+                <button id="logo" popovertarget="sideMenu" title="Menu" aria-label="Menu"></button>
 
-          <!-- same links for phones. <details> opens and closes when you click <summary> -->
-          <details id="menu">
-            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
-            <ul id="menuLinks">
-              <li><a href="index.html" class="navLink">Home</a></li>
-              <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
-              <li><a href="work.html" class="navLink">Work</a></li>
-              <li><a href="contact.html" class="navLink">Contact</a></li>
-            </ul>
-          </details>
+                <!-- popover keeps the menu hidden until the logo is clicked -->
+                <nav id="sideMenu" popover aria-label="Side">
+                    <button id="closeButton" popovertarget="sideMenu" popovertargetaction="hide" aria-label="Close menu"></button>
+                    <ul id="sideLinks">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink">Contact</a></li>
+                    </ul>
+                </nav>
 
-        </nav>
+                <!-- <nav> holds the main site links. aria-current marks the current page -->
+                <nav aria-label="Main">
 
-      </header>
+                    <!-- links for tablet and desktop -->
+                    <ul id="nav">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="about.html" class="navLink" aria-current="page">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink">Contact</a></li>
+                    </ul>
 
-      <!-- <main> is the main content of the page -->
-      <main id="about">
+                </nav>
 
-        <h1 id="aboutTitle">About Me</h1>
+            </header>
 
-        <!-- <figure> groups the photo with the signature on top of it -->
-        <figure id="aboutPhoto">
-          <!-- width and height let the browser save space for the photo before it loads -->
-          <img src="images/about/about.jpg" alt="YanBing He posing in front of a panda bus under a Hello Chengdu neon sign at night" width="1200" height="1606">
-          <p id="photoSignature" aria-hidden="true">YanBing He</p>
-        </figure>
+            <!-- <main> is the main content of the page -->
+            <main id="about">
 
-        <div id="aboutText">
-          <p>Hi! Welcome to my portfolio website!</p>
-          <p>My name is YanBing He. I'm currently a graphic design student at George Brown Polytechnic, based in Toronto, Canada.</p>
-          <p>I enjoy exploring different design styles and experimenting with typography, layouts, and graphic elements.</p>
-          <p>Outside of design, I have a cat named Chuchu, who is almost nine years old. We're both introverts who enjoy our quiet time (yes, cats can be introverts too!).</p>
-          <p>I'm not a very talkative person, so design is another way for me to express myself without having to say too much.</p>
+                <h1 id="aboutTitle">About Me</h1>
+
+                <!-- <figure> groups the photo with the signature on top of it -->
+                <figure id="aboutPhoto">
+                    <!-- width and height let the browser save space for the photo before it loads -->
+                    <img src="images/about/about.jpg" alt="YanBing He posing in front of a panda bus under a Hello Chengdu neon sign at night" width="1200" height="1606">
+                    <p id="photoSignature" aria-hidden="true">YanBing He</p>
+                </figure>
+
+                <div id="aboutText">
+                    <p>Hi! Welcome to my portfolio website!</p>
+                    <p>My name is YanBing He. I'm currently a graphic design student at George Brown Polytechnic, based in Toronto, Canada.</p>
+                    <p>I enjoy exploring different design styles and experimenting with typography, layouts, and graphic elements.</p>
+                    <p>Outside of design, I have a cat named Chuchu, who is almost nine years old. We're both introverts who enjoy our quiet time (yes, cats can be introverts too!).</p>
+                    <p>I'm not a very talkative person, so design is another way for me to express myself without having to say too much.</p>
+                </div>
+
+                <p id="aboutCaption">An introvert in a colourful world.</p>
+
+            </main>
+
         </div>
 
-        <p id="aboutCaption">An introvert in a colourful world.</p>
+        <!-- <footer> is the bottom area of the page -->
+        <footer id="footer">
+            <p id="copyright">&copy; 2026 YanBing He</p>
+            <ul id="footerLinks">
+                <li><a href="mailto:Camilleohoho@gmail.com" class="footerLink"><img src="images/icons/email.svg" alt="Email" width="16" height="16"></a></li>
+                <li><a href="https://www.linkedin.com/" target="_blank" class="footerLink"><img src="images/icons/linkedin.svg" alt="LinkedIn" width="16" height="16"></a></li>
+            </ul>
+            <!-- #header jumps back to the top of the page -->
+            <a href="#header" id="backToTop">Back to top &uarr;</a>
+        </footer>
 
-      </main>
-
-    </div>
-
-  </body>
+    </body>
 </html>

@@ -1,81 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+    <head>
 
-    <meta charset="UTF-8">
-    <!-- makes the page fit the screen width on phones -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <!-- makes the page fit the screen width on phones -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>YanBing He - Contact</title>
+        <title>YanBing He - Contact</title>
 
-    <!-- external styles -->
-    <link href="styles/external.css" rel="stylesheet">
+        <!-- page info for search results and link previews -->
+        <meta name="description" content="Get in touch with YanBing He by email or LinkedIn.">
+        <meta property="og:title" content="YanBing He - Contact">
+        <meta property="og:description" content="Get in touch with YanBing He by email or LinkedIn.">
 
-  </head>
-  <body>
+        <!-- favicon is the small icon on the browser tab -->
+        <link href="images/common/logo.png" rel="icon" type="image/png">
 
-    <div id="container">
+        <!-- external styles -->
+        <link href="styles/external.css" rel="stylesheet">
 
-      <!-- <header> is the top area of the page -->
-      <header id="header">
+    </head>
+    <body>
 
-        <!-- aria-label names the link for screen readers -->
-        <a href="index.html" id="logo" title="YanBing He - Home" aria-label="YanBing He - Home"></a>
+        <div id="container">
 
-        <!-- <nav> holds the main site links. aria-current marks the current page -->
-        <nav aria-label="Main">
+            <!-- <header> is the top area of the page -->
+            <header id="header">
 
-          <!-- links for tablet and desktop -->
-          <ul id="nav">
-            <li><a href="index.html" class="navLink">Home</a></li>
-            <li><a href="about.html" class="navLink">About</a></li>
-            <li><a href="work.html" class="navLink">Work</a></li>
-            <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
-          </ul>
+                <!-- popovertarget opens the element with that id. clicking outside or pressing Esc closes it -->
+                <button id="logo" popovertarget="sideMenu" title="Menu" aria-label="Menu"></button>
 
-          <!-- same links for phones. <details> opens and closes when you click <summary> -->
-          <details id="menu">
-            <summary aria-label="Menu"><span class="openIcon">&#9776;</span><span class="closeIcon">&#10005;</span></summary>
-            <ul id="menuLinks">
-              <li><a href="index.html" class="navLink">Home</a></li>
-              <li><a href="about.html" class="navLink">About</a></li>
-              <li><a href="work.html" class="navLink">Work</a></li>
-              <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
-            </ul>
-          </details>
+                <!-- popover keeps the menu hidden until the logo is clicked -->
+                <nav id="sideMenu" popover aria-label="Side">
+                    <button id="closeButton" popovertarget="sideMenu" popovertargetaction="hide" aria-label="Close menu"></button>
+                    <ul id="sideLinks">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="about.html" class="navLink">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
+                    </ul>
+                </nav>
 
-        </nav>
+                <!-- <nav> holds the main site links. aria-current marks the current page -->
+                <nav aria-label="Main">
 
-      </header>
+                    <!-- links for tablet and desktop -->
+                    <ul id="nav">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="about.html" class="navLink">About</a></li>
+                        <li><a href="work.html" class="navLink">Work</a></li>
+                        <li><a href="contact.html" class="navLink" aria-current="page">Contact</a></li>
+                    </ul>
 
-      <!-- <main> is the main content of the page -->
-      <main id="contact">
+                </nav>
 
-        <!-- decorative artwork, added as a background image in the css -->
-        <div id="contactArt"></div>
+            </header>
 
-        <div id="contactInfo">
+            <!-- <main> is the main content of the page -->
+            <main id="contact">
 
-          <h1 id="contactTitle">Let's Connect!</h1>
+                <!-- decorative artwork, added as a background image in the css -->
+                <div id="contactArt"></div>
 
-          <p id="contactIntro">Have a question or just want to say hi?<br>Feel free to reach out!</p>
+                <div id="contactInfo">
 
-          <h2 id="contactHeading">Contact</h2>
+                    <h1 id="contactTitle">Let's Connect!</h1>
 
-          <!-- <address> is for contact details. mailto: opens the email app -->
-          <address id="contactDetails">
-            <p>Email: <a href="mailto:Camilleohoho@gmail.com">Camilleohoho@gmail.com</a></p>
-            <p>Social Media Links: xxxx x</p>
-            <p>Contact Info: 647-xxx-xxxx</p>
-          </address>
+                    <p id="contactIntro">Have a question or just want to say hi?<br>Feel free to reach out!</p>
 
-          <p id="contactLocation">Based in Toronto, Canada.</p>
+                    <h2 id="contactHeading">Contact</h2>
+
+                    <!-- <address> is for contact details. icons are from Font Awesome Free (fontawesome.com) -->
+                    <address id="contactDetails">
+                        <ul id="contactList">
+
+                            <!-- mailto: opens the email app -->
+                            <li>
+                                <a href="mailto:Camilleohoho@gmail.com" class="contactItem">
+                                    <span class="contactIcon">
+                                        <img src="images/icons/email.svg" alt="Email icon" width="18" height="18">
+                                    </span>
+                                    <span>
+                                        <span class="contactLabel">Email</span>
+                                        <span class="contactValue">Camilleohoho@gmail.com</span>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <!-- target="_blank" opens LinkedIn in a new tab -->
+                            <li>
+                                <a href="https://www.linkedin.com/" target="_blank" class="contactItem">
+                                    <span class="contactIcon">
+                                        <img src="images/icons/linkedin.svg" alt="LinkedIn icon" width="18" height="18">
+                                    </span>
+                                    <span>
+                                        <span class="contactLabel">LinkedIn</span>
+                                        <span class="contactValue">YanBing He</span>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <div class="contactItem">
+                                    <span class="contactIcon">
+                                        <img src="images/icons/phone.svg" alt="Phone icon" width="18" height="18">
+                                    </span>
+                                    <span>
+                                        <span class="contactLabel">Phone</span>
+                                        <span class="contactValue">647-xxx-xxxx</span>
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="contactItem">
+                                    <span class="contactIcon">
+                                        <img src="images/icons/location.svg" alt="Location icon" width="18" height="18">
+                                    </span>
+                                    <span>
+                                        <span class="contactLabel">Based in</span>
+                                        <span class="contactValue">Toronto, Canada</span>
+                                    </span>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </address>
+
+                </div>
+
+            </main>
 
         </div>
 
-      </main>
-
-    </div>
-
-  </body>
+    </body>
 </html>
