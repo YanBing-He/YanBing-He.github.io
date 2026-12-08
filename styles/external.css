@@ -1,8 +1,23 @@
-/* fonts - loads a font file saved in our fonts folder */
+/* fonts - loads font files saved in our fonts folder */
 @font-face{
     font-family: "La Belle Aurore";
     src: url("../fonts/la-belle-aurore.woff2");
     font-display: swap; /* shows a backup font until this one loads */
+}
+
+/* variable fonts: one file holds every weight from 400 (regular) to 700 (bold) */
+@font-face{
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face{
+    font-family: "Roboto Mono";
+    src: url("../fonts/roboto-mono.woff2");
+    font-weight: 400 700;
+    font-display: swap;
 }
 
 /* page transitions - pages fade into each other when you click a link */
@@ -17,7 +32,7 @@ html{
 }
 
 body{
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     background-color: #ffffff;
     color: #000000;
     font-size: 16px;
@@ -277,7 +292,7 @@ a.tag:focus{
     margin-top: 0;
     margin-bottom: 12px;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 13px;
     font-weight: bold;
     line-height: 1.4;
@@ -286,7 +301,7 @@ a.tag:focus{
 .workText{
     margin: 0;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -361,7 +376,7 @@ a.contactItem:focus .contactIcon img,
 .contactValue{
     display: block;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -569,7 +584,7 @@ a.navLink[aria-current="page"]{
     margin: 0;
     margin-top: 20vw;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 11px;
     line-height: 1.4;
     letter-spacing: 1px;
@@ -656,7 +671,7 @@ a.navLink[aria-current="page"]{
 
     margin-top: 40px;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -816,7 +831,7 @@ a.navLink[aria-current="page"]{
     border-top-width: 1px;
     border-top-color: #d9d9d9;
 
-    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-family: "Roboto Mono", Menlo, Consolas, monospace;
     font-size: 12px;
 }
 
